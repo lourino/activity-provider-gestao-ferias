@@ -1,0 +1,13 @@
+{
+  "name": "Simulador de Gestão de Férias",
+
+  "config_url": "https://activity-provider.onrender.com/config",
+
+  "json_params_url": "https://activity-provider.onrender.com/json-params",
+
+  "user_url": "https://activity-provider.onrender.com/deploy",
+
+  "analytics_url": "https://activity-provider.onrender.com/analytics",
+
+  "analytics_list_url": "https://activity-provider.onrender.com/analytics-list"
+}
