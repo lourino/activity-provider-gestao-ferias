@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request, render_template
 
+from factory.scenario_factory import ScenarioFactory
+
 app = Flask(__name__)
 
 
@@ -68,9 +70,15 @@ def analytics_list():
 def deploy():
     data = request.get_json(silent=True) or {}
     activity_id = data.get("activityID")
+    level = data.get("difficulty", "medium")
+
+    generator = ScenarioFactory.create_generator(level)
+    scenario = generator.generate()
 
     return jsonify({
-        "url": f"https://activity-provider.onrender.com/activity/{activity_id}"
+        "activityID": activity_id,
+        "url": f"https://activity-provider-gestao-ferias.onrender.com/activity/{activity_id}",
+        "scenario": scenario
     })
 
 
